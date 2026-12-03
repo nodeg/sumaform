@@ -37,7 +37,8 @@ module "server_kubernetes" {
   connect_to_additional_network = false
   image                         = var.image == "default" ? var.images[local.product_version] : var.image
   provision                     = var.provision
-  provider_settings             = var.provider_settings
+  // The runtime is also given here, for the combustion script of the host (see container_runtime of the libvirt backend)
+  provider_settings             = merge(var.provider_settings, { container_runtime = var.runtime })
   main_disk_size                = var.main_disk_size
   additional_disk_size          = var.repository_disk_size
   second_additional_disk_size   = var.database_disk_size
